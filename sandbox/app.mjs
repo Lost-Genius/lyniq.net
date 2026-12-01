@@ -1,7 +1,7 @@
 import {DEFAULTS,config,csv} from './engine.mjs';
 const $=s=>document.querySelector(s),form=$('#controls'),num=(x,d=0)=>new Intl.NumberFormat('en-TT',{maximumFractionDigits:d}).format(x);
 const controls=[['incomeTax','Income tax',0,60,1,'%'],['profitTax','Profit tax',0,60,1,'%'],['transfer','Monthly transfer / household',0,1000,10,'$'],['spending','Monthly public purchases',0,80000,1000,'$'],['energyShock','Energy export price shock',-100,100,5,'%'],['shockMonth','Shock starts at month',1,600,1,''],['importShare','Import share of spending',0,80,1,'%'],['interest','Annual loan interest',0,25,0.5,'%'],['productivity','Productivity multiplier',0.5,2,0.05,'×']];
-$('#sliders').innerHTML=controls.map(([k,label,min,max,step,unit])=>`<label>${label}<output id="${k}-value"></output><input type="range" name="${k}" min="${min}" max="${max}" step="${step}" value="${DEFAULTS[k]}" data-unit="${unit}"></label>`).join('');
+$('#sliders').innerHTML=controls.map(([k,label,min,max,step,unit])=>`<label>${label}<output id="${k}-value"></output><input type="range" name="${k}" aria-label="${label}" min="${min}" max="${max}" step="${step}" value="${DEFAULTS[k]}" data-unit="${unit}"></label>`).join('');
 function labels(){for(const [k,,,,,unit]of controls)$(`#${k}-value`).textContent=`${form.elements[k].value}${unit}`;}
 function set(p){for(const k of Object.keys(DEFAULTS))form.elements[k].value=p[k];labels();}
 function get(){return config(Object.fromEntries(Object.keys(DEFAULTS).map(k=>[k,Number(form.elements[k].value)])));}
@@ -15,7 +15,7 @@ function state(on){busy=on;for(const id of ['run','ensemble','csv','json','save'
 worker.onerror=e=>{state(false);$('#status').textContent=`Simulation worker failed: ${e.message||'reload to retry'}`;};
 worker.onmessage=({data})=>{if(data.id!==request)return;state(false);if(data.error){$('#status').textContent=data.error;return;}
   if(data.result.samples){const r=data.result;$('#sensitivity').textContent=`Five paired seeds (11, 29, 47, 71, 97): cumulative nominal GDP difference averages ${num(r.mean,2)}%; range ${num(r.min,2)}% to ${num(r.max,2)}%. ${r.note}`;$('#status').textContent='Five-seed comparison complete';return;}
-  result=data.result.scenario;baseline=data.result.baseline;render();$('#status').textContent='Run complete · all accounting checks passed';
+  result=data.result.scenario;baseline=data.result.baseline;state(false);render();$('#status').textContent='Run complete · all accounting checks passed';
 };
 function run(){try{const p=get();state(true);$('#status').textContent='Running monthly agent transactions…';worker.postMessage({id:++request,kind:'run',parameters:p});}catch(e){$('#status').textContent=e.message;}}
 form.onsubmit=e=>{e.preventDefault();run();};
@@ -25,7 +25,7 @@ function render(){const last=result.rows.at(-1),base=baseline.rows.at(-1),change
   $('#run-label').textContent=`Completed run: seed ${result.parameters.seed} · ${result.parameters.months} months · engine ${result.version}. Controls may be edited independently of these results.`;
   $('#metrics').innerHTML=[['Final monthly GDP',`$${num(last.gdp)}`,`${num(100*(last.gdp/base.gdp-1),1)}% vs baseline`],['Final unemployment',`${num(last.unemployment,1)}%`,`${num(last.unemployment-base.unemployment,1)} percentage points vs baseline`],['Government debt',`$${num(last.governmentDebt)}`,'End-of-run stock · model dollars']].map(([a,b,c])=>`<div class="metric"><p>${a}</p><strong>${b}</strong><span>${c}</span></div>`).join('');
   $('#audit').innerHTML=[['Cash conservation','0 cents residual'],['Debt / lender assets','0 cents residual'],['GDP identity','0 cents residual'],['Months checked',num(result.audit.monthsChecked)],['Transfers recorded',num(result.ledger.length)]].map(([a,b])=>`<div class="check"><span>${a}</span><span>${b}</span></div>`).join('');
-  $('#finding').textContent=`Under these assumptions, cumulative nominal model GDP is ${num(change,2)}% ${change<0?'below':'above'} the same-seed baseline over ${result.parameters.months/12} years. This is a model comparison, not evidence of the effect on T&T's economy.`;
+  $('#finding').textContent=`Under these assumptions, cumulative nominal model GDP is ${num(Math.abs(change),2)}% ${change<0?'below':'above'} the same-seed baseline over ${result.parameters.months/12} years. This is a model comparison, not evidence of the effect on T&T's economy.`;
   $('#sensitivity').textContent='Test whether the comparison changes with the random seed.';
   $('#month').max=result.rows.length;$('#month').value=result.rows.length;monthDetail();agents();chart();
 }
@@ -46,3 +46,4 @@ $('#load').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.si
 function route(){const id=['home','sandbox','method','evidence'].includes(location.hash.slice(1))?location.hash.slice(1):'home';document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.hash===`#${id}`?'page':'false'));document.title=`${id==='home'?'Lyniq · Economic experiments':id==='sandbox'?'T&T Economic Sandbox · Lyniq':id==='method'?'Methodology · Lyniq':'Evidence · Lyniq'}`;window.scrollTo(0,0);if(id==='sandbox'&&!result&&!busy)run();}
 window.addEventListener('hashchange',route);set(DEFAULTS);state(false);route();
 fetch('./findings.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(d=>{const host=$('#published-findings');host.replaceChildren();const h=document.createElement('p');h.textContent=`Engine ${d.version}. Reproduced ${d.generatedAt}. ${d.validation}`;host.append(h);for(const f of d.findings){const box=document.createElement('article');box.className='panel';const title=document.createElement('h3');title.textContent=f.title;const p=document.createElement('p');p.textContent=f.text;box.append(title,p);host.append(box);}}).catch(()=>{});
+
