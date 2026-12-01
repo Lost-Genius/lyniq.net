@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "measuredAt": "2026-12-01T19:44:22.947Z",
+  "runtime": "v24.22.3",
+  "platform": "win32",
+  "households": 10000,
+  "firms": 500,
+  "months": 120,
+  "elapsedMs": 987.3841,
+  "stepsPerSecond": 121.5332513456516,
+  "sampledPeakProcessRssBytes": 100909056,
+  "memoryCaveat": "Process RSS sampled after monthly steps; not an exact allocator peak or browser memory.",
+  "checkpointBytes": 1376133,
+  "gzipBytes": 205460,
+  "serializationMs": 20.738800000000083,
+  "localSaveMs": 6.838799999999992,
+  "localRestoreMs": 49.143499999999904,
+  "checkpointSha256": "6ba777758bf424c76d8105f51f0aedb9fa030db8048efefa26ae59cfbbc82326",
+  "restoredMonth": 120,
+  "cloudPersistenceOverheadMs": null,
+  "cloudCaveat": "Local disk timings only; Neon overhead measured separately."
+}

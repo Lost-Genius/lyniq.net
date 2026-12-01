@@ -1,1 +1,16 @@
-{"name":"lyniq-economic-sandbox","version":"0.1.0","private":true,"type":"module","scripts":{"dev":"node tools/serve.mjs","build":"node tools/build.mjs","test":"node --test sandbox/engine.test.mjs","reproduce":"node sandbox/reproduce.mjs"},"engines":{"node":">=22"}}
+{
+  "name": "lyniq-economic-sandbox",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "build": "node tools/build.mjs",
+    "test": "node --test sandbox/*.test.mjs",
+    "reproduce": "node sandbox/reproduce.mjs",
+    "benchmark": "node tools/benchmark.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

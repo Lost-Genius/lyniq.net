@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {simulate,config,compare,csv,DEFAULTS} from './engine.mjs';
+import {simulate,config,compare,csv,DEFAULTS} from './engine-v1.mjs';
 test('every transfer reconciles each agent and monthly balances independently',()=>{
  const r=simulate({months:24},{ledger:true});const cash=Object.fromEntries(r.initial.map(a=>[a.id,a.cash]));
  for(let month=1;month<=24;month++){
@@ -35,3 +35,4 @@ test('reject invalid input and export numeric columns',()=>{
  for(const bad of [{months:NaN},{seed:0},{months:12.5},{energyShock:-101},{transfer:'100'},{productivity:Infinity}])assert.throws(()=>config(bad));
  const r=simulate({months:12});const lines=csv(r.rows).split('\n');assert.equal(lines.length,13);assert.ok(!lines[0].includes('flows'));assert.equal(DEFAULTS.seed,2026);
 });
+

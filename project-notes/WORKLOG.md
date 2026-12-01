@@ -15,3 +15,17 @@
 
 ## Cleanup status
 Live resources removed: none at initial checkpoint. Local replacement changes remain recoverable from Git base. Do not run database DROP/TRUNCATE without verified site-only scope and the explicit target confirmation required by the Neon tool contract.
+
+## Explicit usage-limit event and continuation
+- Session start recovered from local session filename: 2026-12-01T12:09:17-04:00 (16:09:17Z). First exhausted-limit response timestamp: 2026-12-01T16:23:47.259Z = 12:23:47.259 local. Approximate observed working span: 14m30s, starting with only 77% five-hour allowance remaining; this is not a complete comparable window or a token-rate estimate.
+- User resumed; clock observation 2026-12-01T19:35:03Z = 15:35:03 local. Exclude the intervening inactive period. Live reading: 8% five-hour used, 33% weekly used; two reset credits still available. No reset credit used.
+- Added expanded requirements from Resume economic simulation project (01a23319-e2fb-7aa0-9393-a4eddc261b21); preserve current work and do not repeat cleanup. See REQUIREMENTS.md.
+- v0.1 browser verification: signed-in Brave accessed protected preview normally; no share URL created. First-run export enablement fixed at 79af7bd. Baseline/energy shock and paired-seed output verified. Mobile check found horizontal overflow; fix applied before next deployment.
+
+## v0.2 implementation checkpoint
+- Added 10,000 households, 500 firms, stateful monthly stepping, versioned complete RNG/agent checkpoints, bounded last-month journals, local browser persistence and portable checkpoint import/export. Worker pause/stop/resume/restore tested against uninterrupted exact state.
+- Fourteen implementation tests passed: seven preserved v0.1 tests, six v0.2 engine/accounting/recovery tests, one worker lifecycle test. This does not validate historical economic behavior.
+- Local benchmark at 19:44:22.947Z: 120 months in 987.3841 ms (121.53 steps/s), sampled process RSS 100,909,056 bytes, checkpoint 1,376,133 bytes, serialization 20.74 ms, local write 6.84 ms, local restore 49.14 ms. No cloud timing measured; browser performance differs.
+- Preserved original v0.1 findings and CSVs under archive-v0.1 before reproducing v0.2 results. Current model still produces implausibly high unemployment; no national conclusions published.
+- Live allowance observation during continuation: 60% five-hour used and 41% weekly used; both reset credits remain available. No second exhaustion observed at this checkpoint.
+- Neon organization plan verified free. Existing runtime DATABASE_URL mapping remains unverified; no cloud write endpoint deployed and no database resources altered. No paid provisioning or upgrade.

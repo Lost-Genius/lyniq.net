@@ -1,0 +1,4 @@
+let db;
+function open(){return db??=new Promise((resolve,reject)=>{const r=indexedDB.open('lyniq-economic-sandbox',1);r.onupgradeneeded=()=>r.result.createObjectStore('runs',{keyPath:'runId'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+export async function saveCheckpoint(checkpoint){const database=await open();return new Promise((resolve,reject)=>{const tx=database.transaction('runs','readwrite');tx.objectStore('runs').put({...checkpoint,savedAt:new Date().toISOString()});tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});}
+export async function latestCheckpoint(){const database=await open();return new Promise((resolve,reject)=>{const r=database.transaction('runs').objectStore('runs').getAll();r.onsuccess=()=>resolve(r.result.sort((a,b)=>b.savedAt.localeCompare(a.savedAt))[0]);r.onerror=()=>reject(r.error);});}
