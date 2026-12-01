@@ -1,3 +1,0 @@
-import type {Metadata} from 'next';import './globals.css';import '@/newsroom/styles/tokens.css';import Providers from '@/components/Providers';import SiteFrame from '@/components/SiteFrame';
-export const metadata:Metadata={title:{default:'Lyniq | Trinidad & Tobago, in perspective',template:'%s | Lyniq'},description:'Trinidad & Tobago news, original journalism and perspectives from the Caribbean and the world.',metadataBase:new URL('https://lyniq.net')};
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en-TT"><body className="antialiased"><Providers><SiteFrame>{children}</SiteFrame></Providers></body></html>}

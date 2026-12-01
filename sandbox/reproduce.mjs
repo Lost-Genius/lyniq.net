@@ -1,0 +1,10 @@
+import {simulate,compare,VERSION,csv} from './engine.mjs';
+import {writeFile} from 'node:fs/promises';
+const baseline=simulate({months:240}),shock=simulate({months:240,energyShock:-50}),sensitivity=compare({months:240,energyShock:-50});
+const sum=r=>r.rows.reduce((s,x)=>s+x.gdp,0);
+const difference=100*(sum(shock)/sum(baseline)-1);
+const report={version:VERSION,generatedAt:new Date().toISOString(),validation:'Accounting identities checked every month. Implementation tests passed separately; no historical calibration or predictive validation.',findings:[{title:'Energy price shock: a model result',text:`Seed 2026; 240 months; export price reduced 50% from month 25; other controls at baseline. Cumulative nominal model GDP differs by ${difference.toFixed(2)}% from baseline. Five paired seeds (11, 29, 47, 71, 97) give a range of ${sensitivity.min.toFixed(2)}% to ${sensitivity.max.toFixed(2)}%. This is seed sensitivity, not a confidence interval or a national forecast.`},{title:'Baseline exposes missing economic mechanisms',text:`The baseline ends with ${baseline.rows.at(-1).unemployment.toFixed(1)}% model unemployment. Retained profits, limited demand, no dividends or new firms, and finite loanable funds restrict circulation. This is a model limitation to investigate, not an unemployment prediction for T&T.`}],parameters:shock.parameters,sensitivity};
+await writeFile(new URL('./findings.json',import.meta.url),JSON.stringify(report,null,2));
+await writeFile(new URL('../project-notes/baseline-20y.csv',import.meta.url),csv(baseline.rows));
+await writeFile(new URL('../project-notes/energy-shock-20y.csv',import.meta.url),csv(shock.rows));
+console.log(JSON.stringify(report,null,2));

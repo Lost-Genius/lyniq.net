@@ -1,137 +1,31 @@
-# Lyniq
+# Lyniq / T&T Economic Sandbox
 
-**lyniq.net** — A dark cyberpunk community platform (Reddit-style).
+Dependency-free portfolio and reproducible experimental economy. Website target: https://www.lyniq.net. Model v0.1 is synthetic and uncalibrated; it does not forecast the real T&T economy.
 
-Built with Next.js 15, Prisma, NextAuth, and Tailwind CSS.
+## Run
 
----
-
-## Features
-
-- User accounts (register / login)
-- Communities (create & join style)
-- Text & link posts
-- Nested comments
-- Upvote / downvote
-- Hot / New / Top feeds
-- User profiles
-- Search communities
-- Fully dark cyberpunk theme (neon cyan + magenta)
-
----
-
-## Quick Start (VS Code)
-
-### 1. Install dependencies
-
-```bash
-cd lyniq
-npm install
-```
-
-### 2. Set up the database
-
-```bash
-npx prisma db push
-npm run db:seed
-```
-
-### 3. Run the development server
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000)
-
-**Demo account after seeding:**
-- Email: `admin@lyniq.net`
-- Password: `password123`
-
----
-
-## Environment Variables
-
-Copy `.env.example` to `.env` (already done for local):
+Node 22+ (the development machine has bundled Node 24 on C:). No install required.
 
 ```
-DATABASE_URL="file:./dev.db"
-NEXTAUTH_URL="http://localhost:3000"
-NEXTAUTH_SECRET="change-this-to-a-long-random-string"
+node --test sandbox/engine.test.mjs
+node sandbox/reproduce.mjs
+node tools/build.mjs
+node tools/serve.mjs
 ```
 
-For production, generate a strong secret:
-```bash
-openssl rand -base64 32
-```
+Open http://127.0.0.1:4173. On this user's machine do not invoke PATH's Node: it points at prohibited S:. Use the bundled C: runtime described in project-notes/HANDOFF.md.
 
----
+## Contents
+- sandbox/engine.mjs: deterministic agent model and integer-cent ledger
+- sandbox/worker.mjs: background simulation and paired-seed comparison
+- sandbox/app.mjs: dashboard and exports
+- sandbox/engine.test.mjs: independent ledger replay, scenario and stress tests
+- sandbox/findings.json: generated, reproducible model-only findings
+- project-notes/: legacy inventory, audit worklog and handoff
 
-## Production Deployment
+Production output contains only six static files. The model requires no account, database, API key, external font, or external script. Export files stay on the visitor's device. The user guide and methodological limitations are part of the website.
 
-### Recommended stack
-- **Hosting**: Vercel (easiest for Next.js)
-- **Database**: Switch to PostgreSQL (Neon, Supabase, or Railway)
-- **Domain**: Point `lyniq.net` (GoDaddy) to your host
+## Deployment
+Reuse Vercel project lyniq-net, prj_PbiBXmuRvDqOe1BQEJ0afSOp1yYI. Keep verified domain assignments and apex redirect. vercel.json explicitly selects a static build and removes legacy cron declarations. Do not run legacy migrations or use the old dependency setup.
 
-### Switch to PostgreSQL
-
-1. Change `prisma/schema.prisma`:
-```prisma
-datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
-}
-```
-
-2. Update `.env` with your Postgres connection string.
-
-3. Run:
-```bash
-npx prisma db push
-npm run db:seed
-```
-
-### Deploy to Vercel
-
-```bash
-npm i -g vercel
-vercel
-```
-
-Add the environment variables in the Vercel dashboard.
-
-Point your GoDaddy domain `lyniq.net` to Vercel following their custom domain guide.
-
----
-
-## Project Structure
-
-```
-lyniq/
-├── prisma/
-│   ├── schema.prisma      # Database models
-│   └── seed.ts            # Demo data
-├── src/
-│   ├── app/               # Next.js App Router pages
-│   ├── components/        # UI components
-│   ├── lib/               # Auth, Prisma, utils
-│   └── types/
-├── package.json
-└── README.md
-```
-
----
-
-## Next Steps You Can Add
-
-- Image uploads (Cloudinary / Uploadthing)
-- Real-time notifications
-- Better ranking algorithm
-- Moderator tools
-- Dark/light toggle (if ever wanted)
-- Mobile app later
-
----
-
-Built for the network.
+All old tracked application files are replaced on the project branch; Git history remains recoverable. Database deletion is a separate gated task documented in the worklog.
