@@ -41,3 +41,4 @@ prisma/dev.db-journal
 /dist/
 
 project-notes/benchmark-checkpoint.json
+/work/

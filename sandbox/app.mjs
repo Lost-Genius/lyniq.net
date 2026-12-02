@@ -51,7 +51,7 @@ function run(){try{const p=get();result=null;mode='running';checkpoint=null;stat
 $('#pause').onclick=()=>send('pause');$('#stop').onclick=()=>send('stop');$('#resume').onclick=()=>{mode='running';state(true);send('resume');};
 $('#speed').onchange=()=>worker.postMessage({id:request,kind:'speed',delay:Number($('#speed').value)});
 $('#checkpoint').onclick=()=>{exportPending=true;send('export');};
-async function restore(c){if(!c||c.schema!==1||typeof c.runId!=='string'||c.scenario.parameters.households!==10000||c.scenario.month!==c.baseline.month||c.scenario.parameters.seed!==c.baseline.parameters.seed||c.scenario.parameters.months!==c.baseline.parameters.months)throw Error('Incompatible paired checkpoint');set(c.scenario.parameters);$('#preset').value='custom';describe();goStep(2);worker.postMessage({id:++request,kind:'restore',runId:c.runId,checkpoint:c});}
+async function restore(c){if(!c||c.schema!==1||typeof c.runId!=='string'||c.scenario?.parameters?.households!==10000||c.scenario.month!==c.baseline?.month||c.scenario.parameters.seed!==c.baseline?.parameters?.seed||c.scenario.parameters.months!==c.baseline.parameters.months)throw Error('Incompatible paired checkpoint');result=null;baseline=null;checkpoint=null;mode='restoring';state(true);set(c.scenario.parameters);$('#preset').value='custom';describe();goStep(2);worker.postMessage({id:++request,kind:'restore',runId:c.runId,checkpoint:c});}
 $('#restore').onclick=async()=>{try{const c=await latestCheckpoint();if(!c)throw Error('No saved run on this browser');await restore(c);}catch(e){$('#status').textContent=e.message;}};
 $('#import-checkpoint').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>8000000)throw Error('Checkpoint exceeds 8 MB');await restore(JSON.parse(await f.text()));}catch(e){$('#status').textContent='Restore failed: '+e.message;}finally{e.target.value='';}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&busy)send('pause');});
@@ -84,4 +84,5 @@ function route(){const id=['home','sandbox','method','evidence'].includes(locati
 window.addEventListener('hashchange',route);set(DEFAULTS);describe();state(false);goStep(1);route();
 const cloud=setupCloud({checkpoint:()=>checkpoint,restore,busy:()=>busy});
 fetch('./findings.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(d=>{const host=$('#published-findings');host.replaceChildren();const h=document.createElement('p');h.textContent=`Engine ${d.version}. Reproduced ${d.generatedAt}. ${d.validation}`;host.append(h);for(const f of d.findings){const box=document.createElement('article');box.className='panel';const title=document.createElement('h3');title.textContent=f.title;const p=document.createElement('p');p.textContent=f.text;box.append(title,p);host.append(box);}}).catch(()=>{});
+
 
