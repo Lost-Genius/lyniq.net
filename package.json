@@ -6,11 +6,16 @@
   "scripts": {
     "dev": "node tools/serve.mjs",
     "build": "node tools/build.mjs",
-    "test": "node --test sandbox/*.test.mjs",
+    "test": "node --test sandbox/*.test.mjs server/*.test.mjs",
     "reproduce": "node sandbox/reproduce.mjs",
     "benchmark": "node tools/benchmark.mjs"
   },
   "engines": {
     "node": ">=22"
-  }
+  },
+  "dependencies": {
+    "bcryptjs": "2.4.3",
+    "postgres": "3.4.9"
+  },
+  "packageManager": "pnpm@11.25.0"
 }

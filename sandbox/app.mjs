@@ -1,3 +1,4 @@
+import {setupCloud} from './cloud.mjs';
 import {saveCheckpoint,latestCheckpoint} from './storage.mjs';
 import {DEFAULTS,config,csv} from './engine.mjs';
 const $=s=>document.querySelector(s),form=$('#controls'),num=(x,d=0)=>new Intl.NumberFormat('en-TT',{maximumFractionDigits:d}).format(x);
@@ -25,7 +26,7 @@ worker.onmessage=async({data})=>{if(data.id!==request)return;
   mode=data.status;state(mode==='running');
   if(data.progress)$('#status').textContent='Running · month '+data.progress;
   if(data.result){result=data.result.scenario;baseline=data.result.baseline;render();state(mode==='running');}
-  if(data.checkpoint){checkpoint=data.checkpoint;try{await saveCheckpoint(checkpoint);if(data.id!==request)return;send('saved');$('#storage-status').textContent='Saved on this browser: month '+checkpoint.scenario.month+' · '+checkpoint.runId+'. Cloud storage is not connected.';}catch(e){send('storage-error');$('#storage-status').textContent='Local save failed: '+e.message;}
+  if(data.checkpoint){checkpoint=data.checkpoint;try{await saveCheckpoint(checkpoint);await cloud.onCheckpoint(checkpoint);if(data.id!==request)return;send('saved');$('#storage-status').textContent='Saved on this browser: month '+checkpoint.scenario.month+' · '+checkpoint.runId+'. Owner cloud status is shown separately below.';}catch(e){send('storage-error');$('#storage-status').textContent='Persistence paused: '+e.message;}
     if(exportPending){download('tt-sandbox-checkpoint.json',JSON.stringify(checkpoint),'application/json');exportPending=false;}
     state(mode==='running');
   }
@@ -66,5 +67,6 @@ $('#save').onclick=()=>{try{download('tt-sandbox-settings.json',JSON.stringify({
 $('#load').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>20000)throw Error('Settings file is too large. Choose a saved settings file.');const data=JSON.parse(await f.text());const p=config(data.parameters);if(![60,120,240,600].includes(p.months))throw Error('Choose a 5, 10, 20 or 50 year configuration');set(p);$('#preset').value='custom';$('#status').textContent='Settings loaded · run to calculate results';}catch(e){$('#status').textContent=`Could not load settings: ${e.message}`;}finally{e.target.value='';}};
 function route(){const id=['home','sandbox','method','evidence'].includes(location.hash.slice(1))?location.hash.slice(1):'home';document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.hash===`#${id}`?'page':'false'));document.title=`${id==='home'?'Lyniq · Economic experiments':id==='sandbox'?'T&T Economic Sandbox · Lyniq':id==='method'?'Methodology · Lyniq':'Evidence · Lyniq'}`;window.scrollTo(0,0);}
 window.addEventListener('hashchange',route);set(DEFAULTS);state(false);route();
+const cloud=setupCloud({checkpoint:()=>checkpoint,restore,busy:()=>busy});
 fetch('./findings.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(d=>{const host=$('#published-findings');host.replaceChildren();const h=document.createElement('p');h.textContent=`Engine ${d.version}. Reproduced ${d.generatedAt}. ${d.validation}`;host.append(h);for(const f of d.findings){const box=document.createElement('article');box.className='panel';const title=document.createElement('h3');title.textContent=f.title;const p=document.createElement('p');p.textContent=f.text;box.append(title,p);host.append(box);}}).catch(()=>{});
 

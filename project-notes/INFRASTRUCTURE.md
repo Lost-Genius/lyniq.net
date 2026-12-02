@@ -1,0 +1,14 @@
+# Free infrastructure and execution contract
+
+Verified 1 December 2026 local: Vercel team Lyniq has active Hobby plan, no payment methods; Neon organization org-fragrant-base-71314183 is Free. No upgrades or paid provisioning authorized or performed.
+
+- Vercel public documentation: Hobby Functions within free allocations, default request/response limit 4.5 MB, current Fluid duration ceiling 300 seconds. This app deliberately caps its cloud handler at 20 seconds and JSON at 3.8 MB. https://vercel.com/docs/functions/limitations
+- Neon documentation updated 29 November 2026: Free 100 CU-hours/project, 1 GB/project storage, 5 GB public transfer/project; scale-to-zero after five minutes. Quota exhaustion can suspend connections. Do not upgrade even temporarily. https://neon.com/docs/introduction/plans
+- Existing database size before additive schema: production neondb 11,730,944 bytes; isolated test lyniq_test 9,945,088 bytes. These are logical database measurements, not a complete provider billing meter.
+- Application checkpoint cap: 100 MB total compressed payload, checked within a serialized transaction. No automatic deletion of old runs. Each checkpoint is at most 1.5 MB compressed; raw paired JSON at most 3.8 MB. Same owner/run/month with different state is rejected, preserving original evidence.
+- Owner-only writes reuse the existing newsroom password hash and owner/admin entitlement. HttpOnly Secure SameSite=Strict cookie expires in a day, invalidates after password change, and is checked against current entitlement. No new account, password or API secret provisioned. Rate limits: 30 login attempts/15 min globally; 120 authenticated requests/hour/owner; six checkpoint writes/min; 20 findings/day. These are application limits, not a substitute for provider quotas or protection against denial of service.
+- Browser execution is foreground, monthly, bounded to 20 seconds per continuous segment and pauses on tab hiding. IndexedDB checkpoint every 12 months plus pause/stop/completion. Optional cloud autosave at most once/minute plus terminal boundaries. A persistence failure stops further stepping and preserves available local state. Abrupt device/browser termination can lose steps since the last committed checkpoint.
+- No continuous background service, cron, queue or daemon is provisioned. Closing the browser stops compute. The database stores state; it does not run the simulation. Server-side background execution remains unsupported in this release.
+- Database credentials remain only in existing Vercel environment variables. No credential retrieval, browser exposure or build-time migration. Cloud connection mapping must be confirmed through authenticated status before claiming end-to-end persistence verified.
+
+Local benchmark is in benchmark.json; browser/cloud API reports actual round-trip and server timing when used. Do not label local timings as cloud performance.
