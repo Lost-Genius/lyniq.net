@@ -1,3 +1,27 @@
+# Latest handoff — 2 December 2026, 21:52 UTC
+
+User requested smaller footer with Sanjeev M., placeholder project, separate usage guide and detailed assumptions with deep links, explained controls/results/exports, Trinidad tax bands and historical comparison.
+
+## New release
+- Commit 43893b0e923003f0596d85cfff233b6164a5502c pushed to branch and main (non-forced fast-forward).
+- Preview dpl_8uZwDPuF73QzHqJCoViNmRKzaejr READY, https://lyniq-dzxucd88b-lyniq.vercel.app. Browser verified name/placeholder, assumptions link scrolling to baseline heading, custom auto-expansion, 60-month support scenario (+9.17% synthetic cumulative GDP), contextual results help, historical year selection, mobile 375/375 content/client width and no browser errors.
+- Production deployment dpl_3dpjzhwJikVXtgn5BRn7HGobjXH7 READY; www.lyniq.net and preserved aliases verified. Live historical table/name/footer rendered without console errors.
+- v0.3 uses resident allowance plus marginal income-tax bands, 30% domestic / 35% simplified energy profit rates. Monetary defaults scaled to illustrative TT-dollar magnitudes; fixed wage TT$8,500. This is still not a realistic wage distribution or complete petroleum/payroll tax system.
+- v0.2 engine and findings/CSVs preserved. Legacy checkpoints dispatch to original equations; exact recovery tested. Old settings-only files cannot silently enter the new model.
+- 21 tests passed including tax boundaries, legacy recovery, history partitioning/hashes and existing accounting/worker/cloud tests. After canonical text hashing change, four affected tax/history tests reran successfully. Build passed.
+
+## Historical diagnostic executed
+- Official World Bank WDI NY.GDP.MKTP.KN downloaded for 2011–2021; last updated 2026-11-11. Levels for 2013–2021 cross-checked against Finance Review 2025 revised GDP table. Source response, manifest, train/holdout split, candidate fits and frozen parameters committed under project-notes/history.
+- Fits nine productivity/import-share combinations plus a training-only least-squares scale on 2011–2016 annual real GDP. Separate evaluation script verifies hashes and continues unchanged through 2021, with no observed future shocks or policies. GDP only; no household/employment calibration.
+- 2017–2019 errors: -4.10%, -5.63%, -7.91%; MAE TT$9,586.8m versus constant-2016 comparator TT$9,173m. Model is worse on this metric. Published plainly, not hidden or retuned.
+- This is revised-2026-vintage national T&T retrospective diagnostic, NOT Trinidad-only, original-vintage or genuinely blind validation. Original-vintage requirement remains unfinished. 2020–2021 explicitly no-COVID counterfactual, not pandemic prediction. 2022 reinitialisation / 2023–2026 scoring remains unfinished.
+- Public history page shows recorded actual simulation results and year selections, not a new run on every click. Reproduce via tools/calibrate-history.mjs then tools/evaluate-history.mjs. Preserve frozen v1 if changing equations or data. Hashes canonicalise CRLF/LF for cross-platform stability.
+
+## Remaining work
+Verify production live; cloud successful owner save/load remains unverified (do not bypass credentials). Improve model structure and original-vintage historical validation; do not claim successful forecasting. Use existing resources only, no S: access, no paid provisioning or reset credit. Earlier infrastructure IDs and runtime below remain relevant.
+
+--- Earlier infrastructure record (superseded release/model status) ---
+
 # Existing project handoff — 2 December 2026
 
 Preserve this checkout and all existing resources. No repeat cleanup, paid resources, upgrades or S: access.

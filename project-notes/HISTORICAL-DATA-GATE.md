@@ -1,3 +1,6 @@
+# Status update — 2 December 2026
+A separate revised-data diagnostic now exists in project-notes/history and sandbox/history-results.json. It covers 2011–2021 consistently using the World Bank national GDP series, 2026-11-11 vintage, cross-checked with Finance Review 2025 for overlapping years. It fits GDP on 2011–2016 only and scores the unchanged trajectory afterwards. Original-vintage gaps below remain unresolved; this is not a claim that those gates have passed. No household behaviour has been calibrated.
+
 # Historical calibration data gate â€” 2 December 2026
 
 Status: NOT calibrated, NOT evaluated. No parameter fit, frozen historical trajectory or national conclusion is claimed.
