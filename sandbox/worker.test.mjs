@@ -11,5 +11,6 @@ test('worker pauses, stops, restores and completes the same trajectory',{timeout
     send({kind:'restore',runId:'test',checkpoint:stopped.checkpoint});const restored=await next();assert.equal(restored.status,'paused');send({kind:'resume'});
     let final;for(;;){const m=await next();assert.ok(!m.error,m.error);if(m.checkpoint){if(m.status==='complete'){final=m.checkpoint;break;}send({kind:'saved'});}}
     const direct=createSimulation({...DEFAULTS,months:24});while(!direct.done)direct.step();assert.deepEqual(final.scenario,direct.snapshot());
+    send({kind:'ensemble',parameters:{...DEFAULTS,households:240,months:12}});const comparison=await next();assert.equal(comparison.result.samples.length,5);assert.equal(comparison.result.mean,0);
   }finally{await worker.terminate();}
 });
