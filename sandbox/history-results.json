@@ -1,0 +1,379 @@
+{
+  "id": "retrospective-gdp-v1",
+  "modelVersion": "0.3.0",
+  "frozenAt": "2026-12-02T15:11:21.211Z",
+  "trainingYears": [
+    2011,
+    2016
+  ],
+  "trainingSha256": "ecd689b344cd0ad3e5ee0a0bec98cce135602e06213683d13b6f734d70f5eb09",
+  "engineSha256": "f95a11ed8dc2936138406b0869c76c885d852d1184ac9291ccec296e10637996",
+  "taxSha256": "87eda69b0dcba553283dfd627f049b5d99d46e371b3e2f0821dddd49fd21a661",
+  "objective": "Minimise 2011–2016 annual real GDP RMSE over nine productivity/import-share combinations, each with a training-only least-squares national scale.",
+  "candidates": [
+    {
+      "parameters": {
+        "households": 10000,
+        "seed": 2026,
+        "months": 72,
+        "incomeTax": 25,
+        "allowance": 60000,
+        "upperTax": 25,
+        "taxThreshold": 1000000,
+        "profitTax": 25,
+        "energyTax": 35,
+        "transfer": 1200,
+        "spending": 7500000,
+        "energyShock": 0,
+        "shockMonth": 25,
+        "importShare": 40,
+        "interest": 5,
+        "productivity": 1.25
+      },
+      "scale": 0.00025300716365942924,
+      "rmse": 20103.800545619404
+    },
+    {
+      "parameters": {
+        "households": 10000,
+        "seed": 2026,
+        "months": 72,
+        "incomeTax": 25,
+        "allowance": 60000,
+        "upperTax": 25,
+        "taxThreshold": 1000000,
+        "profitTax": 25,
+        "energyTax": 35,
+        "transfer": 1200,
+        "spending": 7500000,
+        "energyShock": 0,
+        "shockMonth": 25,
+        "importShare": 30,
+        "interest": 5,
+        "productivity": 1.25
+      },
+      "scale": 0.00023695114453752805,
+      "rmse": 21699.29293957265
+    },
+    {
+      "parameters": {
+        "households": 10000,
+        "seed": 2026,
+        "months": 72,
+        "incomeTax": 25,
+        "allowance": 60000,
+        "upperTax": 25,
+        "taxThreshold": 1000000,
+        "profitTax": 25,
+        "energyTax": 35,
+        "transfer": 1200,
+        "spending": 7500000,
+        "energyShock": 0,
+        "shockMonth": 25,
+        "importShare": 20,
+        "interest": 5,
+        "productivity": 1.25
+      },
+      "scale": 0.00022149199217213938,
+      "rmse": 22969.99606585934
+    },
+    {
+      "parameters": {
+        "households": 10000,
+        "seed": 2026,
+        "months": 72,
+        "incomeTax": 25,
+        "allowance": 60000,
+        "upperTax": 25,
+        "taxThreshold": 1000000,
+        "profitTax": 25,
+        "energyTax": 35,
+        "transfer": 1200,
+        "spending": 7500000,
+        "energyShock": 0,
+        "shockMonth": 25,
+        "importShare": 40,
+        "interest": 5,
+        "productivity": 1
+      },
+      "scale": 0.00027200330843578455,
+      "rmse": 23554.48797618276
+    },
+    {
+      "parameters": {
+        "households": 10000,
+        "seed": 2026,
+        "months": 72,
+        "incomeTax": 25,
+        "allowance": 60000,
+        "upperTax": 25,
+        "taxThreshold": 1000000,
+        "profitTax": 25,
+        "energyTax": 35,
+        "transfer": 1200,
+        "spending": 7500000,
+        "energyShock": 0,
+        "shockMonth": 25,
+        "importShare": 30,
+        "interest": 5,
+        "productivity": 1
+      },
+      "scale": 0.00024930063148162344,
+      "rmse": 25181.017814455012
+    },
+    {
+      "parameters": {
+        "households": 10000,
+        "seed": 2026,
+        "months": 72,
+        "incomeTax": 25,
+        "allowance": 60000,
+        "upperTax": 25,
+        "taxThreshold": 1000000,
+        "profitTax": 25,
+        "energyTax": 35,
+        "transfer": 1200,
+        "spending": 7500000,
+        "energyShock": 0,
+        "shockMonth": 25,
+        "importShare": 20,
+        "interest": 5,
+        "productivity": 1
+      },
+      "scale": 0.0002284637600457765,
+      "rmse": 26581.829216677004
+    },
+    {
+      "parameters": {
+        "households": 10000,
+        "seed": 2026,
+        "months": 72,
+        "incomeTax": 25,
+        "allowance": 60000,
+        "upperTax": 25,
+        "taxThreshold": 1000000,
+        "profitTax": 25,
+        "energyTax": 35,
+        "transfer": 1200,
+        "spending": 7500000,
+        "energyShock": 0,
+        "shockMonth": 25,
+        "importShare": 40,
+        "interest": 5,
+        "productivity": 0.75
+      },
+      "scale": 0.00028318782946999677,
+      "rmse": 29323.087127081166
+    },
+    {
+      "parameters": {
+        "households": 10000,
+        "seed": 2026,
+        "months": 72,
+        "incomeTax": 25,
+        "allowance": 60000,
+        "upperTax": 25,
+        "taxThreshold": 1000000,
+        "profitTax": 25,
+        "energyTax": 35,
+        "transfer": 1200,
+        "spending": 7500000,
+        "energyShock": 0,
+        "shockMonth": 25,
+        "importShare": 30,
+        "interest": 5,
+        "productivity": 0.75
+      },
+      "scale": 0.00025110744156640424,
+      "rmse": 31201.429790620037
+    },
+    {
+      "parameters": {
+        "households": 10000,
+        "seed": 2026,
+        "months": 72,
+        "incomeTax": 25,
+        "allowance": 60000,
+        "upperTax": 25,
+        "taxThreshold": 1000000,
+        "profitTax": 25,
+        "energyTax": 35,
+        "transfer": 1200,
+        "spending": 7500000,
+        "energyShock": 0,
+        "shockMonth": 25,
+        "importShare": 20,
+        "interest": 5,
+        "productivity": 0.75
+      },
+      "scale": 0.00022218249328708926,
+      "rmse": 32497.57399909448
+    }
+  ],
+  "selected": {
+    "parameters": {
+      "households": 10000,
+      "seed": 2026,
+      "months": 72,
+      "incomeTax": 25,
+      "allowance": 60000,
+      "upperTax": 25,
+      "taxThreshold": 1000000,
+      "profitTax": 25,
+      "energyTax": 35,
+      "transfer": 1200,
+      "spending": 7500000,
+      "energyShock": 0,
+      "shockMonth": 25,
+      "importShare": 40,
+      "interest": 5,
+      "productivity": 1.25
+    },
+    "scale": 0.00025300716365942924,
+    "rmse": 20103.800545619404
+  },
+  "seeds": [
+    11,
+    29,
+    47,
+    71,
+    97
+  ],
+  "limitations": "Only GDP is fitted. Revised 2026 national T&T data; not Trinidad-only, original-vintage or blind. Annual model real output is scaled to national levels; this does not establish household realism. No observed future shocks or policies are injected.",
+  "manifest": {
+    "source": "https://api.worldbank.org/v2/country/TTO/indicator/NY.GDP.MKTP.KN?format=json&date=2011:2021&per_page=100",
+    "indicator": "NY.GDP.MKTP.KN",
+    "geography": "Trinidad and Tobago, not Trinidad only",
+    "unit": "constant local currency, TT$ millions",
+    "retrieved": "2026-12-02",
+    "lastUpdated": "2026-11-11",
+    "rawSha256": "67fd1cb8d444e7611b350cdb91eceb955926b0e81eeeac9bd9e0d1ec8a060550",
+    "vintageWarning": "Revised 2026 vintage. Retrospective diagnostic, not an original-vintage or genuinely blind forecast. 2013–2021 levels cross-checked with Ministry of Finance Review 2025 table of revised GDP.",
+    "crossCheckSource": "https://www.finance.gov.tt/wp-content/uploads/2025/08/WEB-%E2%80%A2-REVIEW-OF-THE-ECONOMY-2025.pdf#page=46"
+  },
+  "evaluatedAt": "2026-12-02T15:11:44.424Z",
+  "freezeSha256": "54a3519be3789f2ad11d5a8f3c24a13584f49f3f0b9401d1653ecb28ccca91fc",
+  "rows": [
+    {
+      "year": 2011,
+      "realGdpMillions": 163569.9203,
+      "model": 200518.91319951887,
+      "error": 36948.99289951887,
+      "errorPercent": 22.589112247381138,
+      "naive": 172249.5801,
+      "seedMin": 198153.12798422237,
+      "seedMax": 201795.48095121497,
+      "phase": "Calibration"
+    },
+    {
+      "year": 2012,
+      "realGdpMillions": 174546.6826,
+      "model": 184417.2353071261,
+      "error": 9870.552707126102,
+      "errorPercent": 5.654964368326576,
+      "naive": 172249.5801,
+      "seedMin": 180830.67840733757,
+      "seedMax": 185024.57983938558,
+      "phase": "Calibration"
+    },
+    {
+      "year": 2013,
+      "realGdpMillions": 180425.7516,
+      "model": 176707.34352815407,
+      "error": -3718.4080718459154,
+      "errorPercent": -2.0609076248104263,
+      "naive": 172249.5801,
+      "seedMin": 174340.55698014903,
+      "seedMax": 176727.611699415,
+      "phase": "Calibration"
+    },
+    {
+      "year": 2014,
+      "realGdpMillions": 187048.9437,
+      "model": 168713.17638733878,
+      "error": -18335.76731266122,
+      "errorPercent": -9.802657502342916,
+      "naive": 172249.5801,
+      "seedMin": 169242.0822712592,
+      "seedMax": 171059.73222453095,
+      "phase": "Calibration"
+    },
+    {
+      "year": 2015,
+      "realGdpMillions": 186288.9951,
+      "model": 164591.03309417443,
+      "error": -21697.962005825568,
+      "errorPercent": -11.647473858656054,
+      "naive": 172249.5801,
+      "seedMin": 164567.85491472922,
+      "seedMax": 166372.24182455672,
+      "phase": "Calibration"
+    },
+    {
+      "year": 2016,
+      "realGdpMillions": 172249.5801,
+      "model": 160354.52169340284,
+      "error": -11895.058406597149,
+      "errorPercent": -6.905711119697033,
+      "naive": 172249.5801,
+      "seedMin": 160385.61325340238,
+      "seedMax": 163301.76429066504,
+      "phase": "Calibration"
+    },
+    {
+      "year": 2017,
+      "realGdpMillions": 163856.2896,
+      "model": 157133.88304274462,
+      "error": -6722.406557255366,
+      "errorPercent": -4.102623447452558,
+      "naive": 172249.5801,
+      "seedMin": 155380.42742588604,
+      "seedMax": 157216.68984124606,
+      "phase": "Held-out years"
+    },
+    {
+      "year": 2018,
+      "realGdpMillions": 162307.1108,
+      "model": 153162.45576139784,
+      "error": -9144.655038602155,
+      "errorPercent": -5.6341678399232205,
+      "naive": 172249.5801,
+      "seedMin": 153156.0695231757,
+      "seedMax": 154327.41532426287,
+      "phase": "Held-out years"
+    },
+    {
+      "year": 2019,
+      "realGdpMillions": 163066.2772,
+      "model": 150173.05547984244,
+      "error": -12893.22172015757,
+      "errorPercent": -7.906737028370426,
+      "naive": 172249.5801,
+      "seedMin": 149032.05049001088,
+      "seedMax": 150175.91744113018,
+      "phase": "Held-out years"
+    },
+    {
+      "year": 2020,
+      "realGdpMillions": 148734.7112,
+      "model": 147103.54862867636,
+      "error": -1631.162571323628,
+      "errorPercent": -1.0966925999743582,
+      "naive": 172249.5801,
+      "seedMin": 145971.07426409697,
+      "seedMax": 147111.0967428074,
+      "phase": "No-COVID counterfactual"
+    },
+    {
+      "year": 2021,
+      "realGdpMillions": 147668.6691,
+      "model": 144963.25616948155,
+      "error": -2705.412930518447,
+      "errorPercent": -1.832083235399351,
+      "naive": 172249.5801,
+      "seedMin": 142677.8033766674,
+      "seedMax": 145511.36291419461,
+      "phase": "No-COVID counterfactual"
+    }
+  ]
+}

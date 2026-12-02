@@ -1,0 +1,11 @@
+{
+  "source": "https://api.worldbank.org/v2/country/TTO/indicator/NY.GDP.MKTP.KN?format=json&date=2011:2021&per_page=100",
+  "indicator": "NY.GDP.MKTP.KN",
+  "geography": "Trinidad and Tobago, not Trinidad only",
+  "unit": "constant local currency, TT$ millions",
+  "retrieved": "2026-12-02",
+  "lastUpdated": "2026-11-11",
+  "rawSha256": "67fd1cb8d444e7611b350cdb91eceb955926b0e81eeeac9bd9e0d1ec8a060550",
+  "vintageWarning": "Revised 2026 vintage. Retrospective diagnostic, not an original-vintage or genuinely blind forecast. 2013\u20132021 levels cross-checked with Ministry of Finance Review 2025 table of revised GDP.",
+  "crossCheckSource": "https://www.finance.gov.tt/wp-content/uploads/2025/08/WEB-%E2%80%A2-REVIEW-OF-THE-ECONOMY-2025.pdf#page=46"
+}

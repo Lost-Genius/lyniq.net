@@ -1,0 +1,15 @@
+import {readFile,writeFile} from 'node:fs/promises';import {createHash} from 'node:crypto';
+import {simulate} from '../sandbox/engine.mjs';
+const read=async p=>JSON.parse(await readFile(p,'utf8')),hash=x=>createHash('sha256').update(x.toString().replace(/\r\n/g,'\n')).digest('hex');
+const freeze=await read('project-notes/history/frozen.json');
+if(hash(await readFile('sandbox/engine.mjs'))!==freeze.engineSha256||hash(await readFile('sandbox/tax.mjs'))!==freeze.taxSha256)throw Error('Frozen engine changed; preserve this run and create a new version');
+const train=await read('project-notes/history/train.json'),holdout=await read('project-notes/history/holdout.json');
+if(hash(JSON.stringify(train))!==freeze.trainingSha256)throw Error('Training data changed');
+const yearly=r=>Array.from({length:11},(_,i)=>r.rows.slice(i*12,i*12+12).reduce((s,x)=>s+x.realOutput,0)*freeze.selected.scale);
+const params={...freeze.selected.parameters,months:132},prediction=yearly(simulate(params));
+const repeats=freeze.seeds.map(seed=>yearly(simulate({...params,seed})));
+const observations=[...train,...holdout];
+const rows=observations.map((r,i)=>({...r,model:prediction[i],error:prediction[i]-r.realGdpMillions,errorPercent:100*(prediction[i]/r.realGdpMillions-1),naive:train.at(-1).realGdpMillions,seedMin:Math.min(...repeats.map(x=>x[i])),seedMax:Math.max(...repeats.map(x=>x[i])),phase:r.year<=2016?'Calibration':r.year<=2019?'Held-out years':'No-COVID counterfactual'}));
+const report={...freeze,manifest:await read('project-notes/history/manifest.json'),evaluatedAt:new Date().toISOString(),freezeSha256:hash(await readFile('project-notes/history/frozen.json')),rows};
+await writeFile('sandbox/history-results.json',JSON.stringify(report,null,2));
+console.log(JSON.stringify(rows.filter(r=>r.year>=2017)));

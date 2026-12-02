@@ -1,0 +1,67 @@
+{
+  "version": "0.2.0",
+  "generatedAt": "2026-12-01T19:47:14.710Z",
+  "validation": "Accounting identities checked every month. Implementation tests passed separately; no historical calibration or predictive validation.",
+  "findings": [
+    {
+      "title": "Energy price shock: a model result",
+      "text": "Seed 2026; 240 months; export price reduced 50% from month 25; other controls at baseline. Cumulative nominal model GDP differs by -48.50% from baseline. Five paired seeds (11, 29, 47, 71, 97) give a range of -48.54% to -48.45%. This is seed sensitivity, not a confidence interval or a national forecast."
+    },
+    {
+      "title": "Baseline exposes missing economic mechanisms",
+      "text": "The baseline ends with 77.8% model unemployment. Retained profits, limited demand, no dividends or new firms, and finite loanable funds restrict circulation. This is a model limitation to investigate, not an unemployment prediction for T&T."
+    }
+  ],
+  "parameters": {
+    "households": 10000,
+    "seed": 2026,
+    "months": 240,
+    "incomeTax": 20,
+    "profitTax": 25,
+    "transfer": 120,
+    "spending": 750000,
+    "energyShock": -50,
+    "shockMonth": 25,
+    "importShare": 30,
+    "interest": 5,
+    "productivity": 1
+  },
+  "sensitivity": {
+    "samples": [
+      {
+        "seed": 11,
+        "gdpDifference": -643357814.7700009,
+        "gdpPercent": -48.5275146169914,
+        "unemploymentDifference": 8.310000000000002
+      },
+      {
+        "seed": 29,
+        "gdpDifference": -640338976.7600002,
+        "gdpPercent": -48.52167089314578,
+        "unemploymentDifference": 8.280000000000001
+      },
+      {
+        "seed": 47,
+        "gdpDifference": -640501235.0800005,
+        "gdpPercent": -48.537931198566994,
+        "unemploymentDifference": 8.38000000000001
+      },
+      {
+        "seed": 71,
+        "gdpDifference": -639186147.0800006,
+        "gdpPercent": -48.450297375026,
+        "unemploymentDifference": 8.150000000000006
+      },
+      {
+        "seed": 97,
+        "gdpDifference": -641599416.3499993,
+        "gdpPercent": -48.50380407432503,
+        "unemploymentDifference": 8.150000000000006
+      }
+    ],
+    "mean": -48.50824363161104,
+    "min": -48.537931198566994,
+    "max": -48.450297375026,
+    "note": "Paired seed sensitivity range, not a confidence interval or real-world forecast."
+  }
+}

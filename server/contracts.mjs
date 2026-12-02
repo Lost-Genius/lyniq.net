@@ -13,6 +13,6 @@ export function packCheckpoint(c){
   const normalized={schema:1,runId:c.runId,scenario:c.scenario,baseline:c.baseline};const raw=JSON.stringify(normalized);
   if(Buffer.byteLength(raw)>MAX_BODY)throw Error('Checkpoint exceeds free-service request budget');
   const payload=gzipSync(raw);if(payload.length>1500000)throw Error('Compressed checkpoint too large');
-  return {payload,sha256:hash(raw),month:c.scenario.month,version:VERSION,dataVersion:c.scenario.dataVersion,runId:c.runId};
+  return {payload,sha256:hash(raw),month:c.scenario.month,version:c.scenario.version,dataVersion:c.scenario.dataVersion,runId:c.runId};
 }
 export function unpackCheckpoint(payload,sha){const raw=gunzipSync(payload,{maxOutputLength:MAX_BODY}).toString();if(hash(raw)!==sha)throw Error('Stored checkpoint integrity failure');return JSON.parse(raw);}
