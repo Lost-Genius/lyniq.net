@@ -35,3 +35,12 @@ Live resources removed: none at initial checkpoint. Local replacement changes re
 - Production release dpl_BBh6T54wZudMg4JdMcrbk9EDp95D, commit 2151f66, READY with www.lyniq.net, lyniq.net and lyniq-net.vercel.app aliases. Preview-to-production promotion returned 422; corrected by creating production redeploy from tested preview. Browser verified live domain and 120-month completion without console errors.
 - New activity observation 2026-12-02T00:40:07Z (1 December 20:40:07 local). Five-hour 5% used, weekly 48%; both reset credits unused. Natural reset occurred between observations. Do not count the inactive gap as active work or infer another exhaustion without an explicit event.
 - Vercel dashboard verified Hobby active. Added only economic_sandbox schema to existing isolated test database for cloud development; no legacy resources removed. New server contracts tests passed; full checks pending before next release.
+
+## Guided release — 2 December 2026
+- Activity resumed 14:33:19Z / 10:33:19 local, live allowance 5% five-hour used / 1% weekly. Latest observation near 14:43Z: 48% / 7%. Two reset credits remain unused. These are shared account readings; elapsed time is not token usage. No second explicit exhaustion event or comparable-window average.
+- Corrected restore UI stale results and current checkpoint reference for private findings. 17 implementation tests and eight-file static build passed. Browser mobile flow/pause/resume verified; popup and final preview smoke test passed.
+- Release 77916b7 pushed to project branch and main without force. Production dpl_2m3d6ymQu49Hc1x5zMp3jHaadUYZ READY, existing domain assignments preserved. Vercel project defaults aligned to static frontend + API. Live energy experiment and five-seed comparison verified; no console errors.
+- Additive economic_sandbox schema installed in both existing Neon test and production databases. Owner-only API deployed. Preview rejected fake login and touched only isolated test rate-limit record. Successful owner sign-in/cloud round trip remains unverified; no credential bypass or reset.
+- Official 2017 source GDP/labour pages extracted and visually checked. Coverage gaps documented in HISTORICAL-DATA-GATE.md. Historical calibration remains gated, with no real-world findings claimed.
+- No domain, account, database or shared resource deleted. No paid resource or reset credit consumed.
+- Work checkpoint/end observation: 2026-12-02T14:45:00Z (10:45:00 local). Observed resumed activity span 11m41s; not an exhausted window and not a token-rate estimate.

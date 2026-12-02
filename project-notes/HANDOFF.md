@@ -1,28 +1,30 @@
-# Existing project continuation — 1 December 2026, 19:51 UTC
+# Existing project handoff — 2 December 2026
 
-Do not create another project or repeat the original cleanup. Preserve all current work, databases, domain access and unrelated resources. No paid resources/upgrades. Never access S:.
+Preserve this checkout and all existing resources. No repeat cleanup, paid resources, upgrades or S: access.
 
-## Current verified state
-- Checkout: this repository, branch codex/tt-economic-sandbox. Implementation commit 2151f66ef2d3b51a263e774f5212523cc17c17f2 pushed to Lost-Genius/lyniq.net.
-- READY preview: https://lyniq-2ss0crpw4-lyniq.vercel.app/#sandbox, deployment dpl_3h2NsyLUGt1oDiatNuhQySjVk5xM.
-- Existing Vercel project prj_PbiBXmuRvDqOe1BQEJ0afSOp1yYI, team team_C0f1JUSJzpMjtfJ0daUy7iBD. Domains lyniq.net (redirect), www.lyniq.net preserved.
-- Production remains old main commit f966c413cb4e60a1b0b0805d95c74b36ca7251bb, deployment dpl_FdUfTdwR3CnEYgH2Knu42NV2Pc7A. No production promotion yet.
-- v0.2: 10,000 households / 500 firms, monthly stateful accounting, pause/resume/stop, exact RNG checkpoints, IndexedDB local save and JSON export/import, bounded journal. No Neon persistence yet.
-- Fourteen implementation tests passed (7 archived v0.1, 6 v0.2, 1 worker lifecycle). Benchmark in benchmark.json. Synthetic reproduced findings remain explicitly uncalibrated, including implausibly high unemployment.
-- Browser verified: start, pause at month 19, reload, restore same run/month, resume through month 120, accounting zero residuals. Mobile 390px viewport override: document content/client width both 375px (scrollbar), no horizontal overflow. Override reset. Browser errors/warnings empty.
-- CSV/checkpoint download buttons clicked but download event timed out and no matching file found in C:/Users/mahar/Downloads. Do not claim file export verified. The browser blocks brave://downloads/; do not bypass that security policy. No save dialog shown. Determine export issue via app functionality or user-facing fallback, not browser-internal bypass.
+## Verified release
+- Repository Lost-Genius/lyniq.net, branch codex/tt-economic-sandbox. Main fast-forwarded without force to release 77916b73899e47d59bb4f19c528da66b82f35f52.
+- Production READY: dpl_2m3d6ymQu49Hc1x5zMp3jHaadUYZ, https://lyniq-8wm83a32g-lyniq.vercel.app. Aliases www.lyniq.net, lyniq.net and lyniq-net.vercel.app preserved. Live custom domain verified in Brave.
+- Existing Vercel project prj_PbiBXmuRvDqOe1BQEJ0afSOp1yYI / team_C0f1JUSJzpMjtfJ0daUy7iBD. Build defaults now framework null, node tools/build.mjs, pnpm install --frozen-lockfile --ignore-scripts, dist. Hobby verified earlier; no upgrade/provisioning.
+- Guided Choose / Run / Explore interface, optional advanced controls, explanation popup and full methodology/formula page. 10,000 households / 500 firms, worker execution and exact RNG checkpoints retained.
+- Mobile 390px viewport: content/client width 375/375, no overflow; override reset. Pause at month 17 then resume to 120 verified. Final preview baseline 60-month run and popup verified. Production energy scenario 60 months completed: -22.05% cumulative synthetic GDP vs baseline; five paired seeds mean -22.11%, range -22.15 to -22.04. No console errors. This is model sensitivity, not a confidence interval or national forecast.
+- 17 tests passed (7 archived engine, 6 stateful engine, 1 worker lifecycle, 3 cloud contracts), build passed. Production release fixed stale results during restore and required findings to reference the current saved run/month. Historical validation remains unexecuted.
+- Export verification completed earlier using existing user files in C:/Users/mahar/Desktop/ai/Trinidad Econ Simulation. v0.2 month-120 JSON exactly matched uninterrupted execution; CSV matched checkpoint rows. No export blocker remains.
 
-## Next work, in order
-1. Finish export verification and strengthen imported checkpoint validation (complete finite row fields and exact agent kinds); add a practical fallback to inspect/copy exported data if needed. Check stop, checkpoint import and different scenario controls in browser.
-2. Existing-Neon authenticated persistence: org org-fragrant-base-71314183 is free. Production project broad-hat-04224029, branch br-polished-boat-axqx2dre, database neondb; separate existing test sweet-rain-17944434 / br-solitary-voice-ayduvani. Public/newsroom/neon_auth/research schemas preserved. Vercel DATABASE_URL values sensitive and not decryptable: runtime mapping still unverified. Do not expose secrets. Additive schema only, bounded storage/access and rate limits; no unrestricted public writes or paid provisioning. Browser worker is not always-on compute. Measure actual cloud save/restore overhead separately.
-3. Historical calibration/evaluation per REQUIREMENTS.md. Not executed. Need vintage-controlled 2011–2016 training, freeze, 2017–2019 held-out, 2020–2021 unchanged no-COVID counterfactual; separate preserved 2022 initialization then 2023–2026 available outcomes. Prior exposure to recent reference data must be disclosed; do not claim truly blind prospective evaluation. No full-year 2026 actuals on Dec 1.
-4. Production deployment only after release checks; keep repo main/deployment consistent and verify preserved domain live. Project default framework still nextjs, deployments explicitly override framework null/build/install/output. Recheck/adjust those build settings if merging main.
-5. Update worklog and this handoff. User deliverables belong in parent outputs, not work. No database deletion has occurred, and continuation forbids repeated reset.
+## Cloud status and next verification
+- Existing Neon free org org-fragrant-base-71314183. Additive economic_sandbox schema exists in production broad-hat-04224029 / br-polished-boat-axqx2dre / neondb and existing isolated test sweet-rain-17944434 / br-solitary-voice-ayduvani / lyniq_test.
+- Legacy/public/newsroom/neon_auth/research schemas and archived branch br-crimson-brook-axmdnkw6 preserved. No database resource deleted. Unrelated inactive Supabase left untouched.
+- Owner-only API is now deployed. Uses existing newsroom owner/admin credentials, HttpOnly session cookie, same-origin writes, immutable compressed/checksummed checkpoints and private evidence-linked notes. 100 MB app storage budget and rate limits; no cron/always-on compute.
+- Preview rejected a nonexistent account; only test DB recorded that rate-limit request, proving preview mapping. Successful owner login/save/load/findings and production runtime DB mapping have NOT been verified. User must sign in privately with existing account; do not reset, retrieve, print or bypass credentials.
+- After owner signs in: verify status database, save paused checkpoint, record actual cloud round-trip/server timing, refresh/list/load, resume exact state, save private finding attached to that checkpoint. Check limits fail safely. Do not claim cloud success until observed.
 
-## Local runtime and commands
-Node executable: C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt/dependencies/node/bin/node.exe
+## Historical phase
+See HISTORICAL-DATA-GATE.md and REQUIREMENTS.md. Official 2017 report pages 77/87 extracted and visually verified. Constant-2012 GDP table starts in 2012; 2011 labour observation is April–December. Exact vintage cutoff and measurement mapping unresolved. Do not silently alter training period or use revised/partial data as full-year original-vintage observations. No calibration or national inference published. Preserve original model errors/results; prior holdout exposure must be disclosed.
 
-Never bare node/npm on this machine: PATH's Node resolves to forbidden S:. Use the absolute C: Node path with --test sandbox/engine.test.mjs sandbox/stateful.test.mjs sandbox/worker.test.mjs, tools/benchmark.mjs, sandbox/reproduce.mjs, tools/build.mjs. No package install needed for current static version. Legacy engine and outputs preserved in engine-v1.mjs and archive-v0.1/.
+## Runtime and local files
+Use absolute C: Node, never bare node/npm (PATH points to forbidden S:):
+C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt/dependencies/node/bin/node.exe
+Commands: --test sandbox/engine.test.mjs sandbox/stateful.test.mjs sandbox/worker.test.mjs server/contracts.test.mjs; tools/build.mjs; tools/benchmark.mjs. Dependencies postgres 3.4.9 and bcryptjs 2.4.3 locked; no install scripts. Source PDF/renderings in ignored work/data-sources. Do not commit downloaded intermediates accidentally.
 
-## Usage tracking
-Start 16:09:17Z. Explicit first exhaustion 16:23:47.259Z, starting at 77% remaining: partial window only. Resume observation 19:35:03Z after natural reset; idle gap excluded. Latest live reading during verification: 88% five-hour used, 45% weekly used; 2 reset credits still available and unused. No second exhaustion observed yet. Do not compute an average from one partial window, equate elapsed time with tokens, or promise automatic resumption.
+## Usage
+Activity resumed 2026-12-02T14:33:19Z (10:33:19 local). Readings: 5% five-hour / 1% weekly at resume; 48% / 7% near 14:43Z. Shared account values, not task token counts. Both reset credits still available and unused. No second explicit exhaustion observed; no average computed. Overnight inactive time excluded. End/checkpoint time in WORKLOG.md.
